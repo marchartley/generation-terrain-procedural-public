@@ -1,0 +1,78 @@
+{
+	"ile": {
+		"must"  : ["plage"],
+		"cannot": ["recif-frangeant", "lagon", "recif-barriere", "profondeurs"]
+	},
+	"plage": {
+		"must"  : ["ile", "recif-frangeant"],
+		"cannot": ["lagon", "recif-barriere", "profondeurs"]
+	},
+	"recif-frangeant": {
+		"must"  : ["plage", "lagon"],
+		"cannot": ["ile", "recif-barriere", "profondeurs"]
+	},
+	"lagon": {
+		"must"  : ["recif-frangeant", "recif-barriere"],
+		"cannot": ["ile", "plage", "profondeur"]
+	},
+	"recif-barriere": {
+		"must"  : ["lagon", "profondeurs"],
+		"cannot": ["ile", "plage", "recif-frangeant"]
+	},
+	"profondeurs": {
+		"must"  : ["recif-barriere"],
+		"cannot": ["ile", "plage", "recif-frangeant", "lagon"]
+	},
+	"plaine": {
+		"must"  : [],
+		"cannot": []
+	},
+	"patate-corail": {
+		"must"  : [],
+		"cannot": []
+	},
+	"mur-corail": {
+		"must"  : [],
+		"cannot": []
+	},
+	"passe-corail": {
+		"must"  : [],
+		"cannot": []
+	},
+	"zone-algues": {
+		"must"  : [],
+		"cannot": []
+	},
+	"tranchee": {
+		"must"  : [],
+		"cannot": []
+	},
+	"rocher": {
+		"must"  : [],
+		"cannot": []
+	},
+	"corail": {
+		"must"  : [],
+		"cannot": []
+	},
+	"algue": {
+		"must"  : [],
+		"cannot": []
+	},
+	"corail-plat-horizontal": {
+		"must"  : [],
+		"cannot": []
+	},
+	"corail-plat-vertical": {
+		"must"  : [],
+		"cannot": []
+	},
+	"corail-mou": {
+		"must"  : [],
+		"cannot": []
+	},
+	"corail-boule": {
+		"must"  : [],
+		"cannot": []
+	}
+}

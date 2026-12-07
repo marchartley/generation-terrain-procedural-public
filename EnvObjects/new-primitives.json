@@ -1,0 +1,2043 @@
+[
+  {
+    "name": "algae",
+    "fitness": "((depth > 0.1)) * ((depth < 6)) * ((1 / (1 + ((depth - 1.5) / 2)^2))) * ((1 / (1 + ((current.vel - 0.1) / 0.4)^2))) * ((0.35 + 0.65 * ((freshwater max 0) / (0.5 + (freshwater max 0))))) * ((1 / (1 + (shade max 0)))) * (((currenttime - spawntime) < 180))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "SAND",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {
+      "shade": {
+        "radius": 2,
+        "rate": 0.005,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {},
+    "on-death-deposition": {
+      "sand": {
+        "radius": 3,
+        "rate": 0.0020593642493972205,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Short-lived shallow algal community; freshwater is a runoff/nutrient proxy, shade suppresses growth, senescence recycles sediment.",
+    "optimize-position": false
+  },
+  {
+    "name": "arch",
+    "fitness": "((depth > 1)) * ((depth < 18)) * ((1 / (1 + ((depth - 6) / 5)^2))) * ((1 / (1 + ((current.vel - 0.8) / 0.7)^2))) * (((d(depth.gradient) max 0) / (0.5 + (d(depth.gradient) max 0)))) * ((0.2 + 0.8 * ((deadcoral + boulders max 0) / (0.3 + (deadcoral + boulders max 0)))))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "SAND",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {
+      "boulders": {
+        "radius": 3,
+        "rate": 0.04,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "pebbles": {
+        "radius": 4,
+        "rate": 0.02,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "shade": {
+        "radius": 3,
+        "rate": 0.02,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 10.0,
+    "type": "Point",
+    "_ecology": "Coastal or reef rock openings favor sloping consolidated substrate under moderate erosion; deposit rubble and shade.",
+    "optimize-position": false
+  },
+  {
+    "name": "beach",
+    "fitness": "((depth > -2)) * ((depth < 1)) * ((1 / (1 + ((depth + 0.2) / 1)^2))) * ((1 / (1 + ((d(depth.gradient) - 0) / 1.5)^2))) * (((sand max 0) / (0.2 + (sand max 0)))) * ((1 / (1 + ((current.vel - 0) / 0.5)^2)))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 1,
+      "image-cost": 1,
+      "image-inside-cost": 1,
+      "image-borders-cost": 0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 350.0,
+      "position-cost": 0.0,
+      "closed": true,
+      "slope-cost": 0.0
+    },
+    "material": "SAND",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {},
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 1.0,
+    "flow-effect": {
+      "curve-effect": [],
+      "flow-attenuation": 0
+    },
+    "length": 35,
+    "width": 10.0,
+    "type": "Area",
+    "_ecology": "Gentle sandy shoreline in sheltered water; strong currents remove suitable habitat. Existing sand is a habitat requirement or aid; this object does not create sand to justify its own survival.",
+    "optimize-position": false
+  },
+  {
+    "name": "bigrock",
+    "fitness": "((depth > -3)) * (((boulders max 0) / (0.15 + (boulders max 0)))) * ((1 / (1 + ((current.vel - 0.15) / 0.8)^2)))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "SAND",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {
+      "pebbles": {
+        "radius": 3,
+        "rate": 0.03,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {},
+    "on-death-deposition": {
+      "pebbles": {
+        "radius": 3,
+        "rate": 0.02059364326114519,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 10.0,
+    "type": "Point",
+    "_ecology": "Large detached blocks accumulate where coarse debris settles; slowly weather into pebbles.",
+    "optimize-position": false
+  },
+  {
+    "name": "bush",
+    "fitness": "((depth < -0.3)) * ((depth > -12)) * ((1 / (1 + ((depth + 2.5) / 4)^2))) * ((0.25 + 0.75 * ((freshwater max 0) / (0.2 + (freshwater max 0))))) * ((1 / (1 + ((shade - 0.5) / 1)^2))) * (((currenttime - spawntime) < 450))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "ROCK",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {
+      "shade": {
+        "radius": 4,
+        "rate": 0.015,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Pioneer scrub tolerates relatively dry land and partial shade; contributes shelter before taller woodland establishes.",
+    "optimize-position": false
+  },
+  {
+    "name": "canyon",
+    "fitness": "((depth > 4)) * (((fracture max 0) / (0.1 + (fracture max 0)))) * ((0.2 + 0.8 * ((current.vel max 0) / (0.5 + (current.vel max 0))))) * ((0.3 + 0.7 * ((d(depth.gradient) max 0) / (1 + (d(depth.gradient) max 0)))))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.2,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 40,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "WATER",
+    "geometry": "Parametric_Tunnel",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {
+      "boulders": {
+        "radius": 4,
+        "rate": 0.03,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "pebbles": {
+        "radius": 5,
+        "rate": 0.04,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {
+      "sand": {
+        "radius": 4,
+        "rate": 0.02,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "on-death-deposition": {},
+    "height": 5.0,
+    "flow-effect": {
+      "curve-effect": [],
+      "ending-effect": [],
+      "starting-effect": []
+    },
+    "length": 40,
+    "width": 15.0,
+    "type": "Curve",
+    "_ecology": "Erosional channels favor submerged fractures, slopes and moving water; release coarse debris.",
+    "optimize-position": false
+  },
+  {
+    "name": "coralpolyp",
+    "growth": {
+      "duration": 40,
+      "initial-maturity": 0.1,
+      "response": "(1 / (1 + ((depth - 3) / 3)^2)) * (1 / (1 + ((current.vel - 0.3) / 0.5)^2))"
+    },
+    "habitat-depth": "surface",
+    "fitness": "(((depth > 0.2) * (depth < 25)) * ((1 / (1 + (sand max 0) / 3)) * (1 / (1 + (freshwater max 0) * 2))) * ((0.04 + 0.96 * ((polyp max 0) / (0.2 + (polyp max 0))))) * ((0.3 + 0.7 * ((boulders + pebbles + deadcoral max 0) / (0.3 + (boulders + pebbles + deadcoral max 0)))))) * ((1 / (1 + ((depth - 3) / 3)^2))) * ((1 / (1 + ((current.vel - 0.3) / 0.5)^2))) * (((currenttime - spawntime) < 500))",
+    "fitting": "(1 / (1 + ((depth - 3) / 3)^2)) * (1 / (1 + ((current.vel - 0.3) / 0.5)^2))",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "CORAL",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.006,
+    "deposition-rate": {
+      "polyp": {
+        "radius": 12.0,
+        "rate": 0.09199999794363975,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "deadcoral": {
+        "radius": 2,
+        "rate": 0.05287214800771773,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 5.0,
+        "rate": 0.005,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {
+      "polyp": {
+        "radius": 7.0,
+        "rate": 0.24,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypa": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypb": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypc": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "on-death-deposition": {
+      "deadcoral": {
+        "radius": 3,
+        "rate": 0.025742053692844998,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 3,
+        "rate": 0.008237456997588882,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "height": 10.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Coral habitat optimum: depth 3, current speed 0.3; illustrative scene units. Larval recruitment and firm substrate help settlement; freshwater and burial suppress it. Finite lifespan 500 simulation units supplies skeletal succession. Colony representatives relax toward suitable depth and current as habitat changes; this is a distribution-tracking shortcut, not literal adult coral locomotion. Recruitment is governed by environmental material fields; no minimum separation excludes overlapping colony centers. Local capture of shared and species-specific larvae (radius 4) competes with wider larval release (radius 7), creating a recruitment halo without geometric exclusion. A small background recruitment term permits pioneer settlement and overlap; most recruitment weight comes from available larvae.",
+    "optimize-position": true,
+    "spacing-group": "coral-colonies",
+    "minimum-spacing": 0.0
+  },
+  {
+    "name": "coralpolypboulder",
+    "growth": {
+      "duration": 40,
+      "initial-maturity": 0.1,
+      "response": "(1 / (1 + ((depth - 5) / 5)^2)) * (1 / (1 + ((current.vel - 0.65) / 0.8)^2))"
+    },
+    "habitat-depth": "surface",
+    "fitness": "(((depth > 0.2) * (depth < 25)) * ((1 / (1 + (sand max 0) / 3)) * (1 / (1 + (freshwater max 0) * 2))) * ((0.04 + 0.96 * ((polyp max 0) / (0.2 + (polyp max 0))))) * ((0.3 + 0.7 * ((boulders + pebbles + deadcoral max 0) / (0.3 + (boulders + pebbles + deadcoral max 0)))))) * ((1 / (1 + ((depth - 5) / 5)^2))) * ((1 / (1 + ((current.vel - 0.65) / 0.8)^2))) * (((currenttime - spawntime) < 1000))",
+    "fitting": "(1 / (1 + ((depth - 5) / 5)^2)) * (1 / (1 + ((current.vel - 0.65) / 0.8)^2))",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "CORAL",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.006,
+    "deposition-rate": {
+      "polyp": {
+        "radius": 12.0,
+        "rate": 0.09199999794363975,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "deadcoral": {
+        "radius": 2,
+        "rate": 0.05287214800771773,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 5.0,
+        "rate": 0.005,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {
+      "polyp": {
+        "radius": 7.0,
+        "rate": 0.24,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypa": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypb": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypc": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "on-death-deposition": {
+      "deadcoral": {
+        "radius": 3,
+        "rate": 0.025742053692844998,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 3,
+        "rate": 0.008237456997588882,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Coral habitat optimum: depth 5, current speed 0.65; illustrative scene units. Larval recruitment and firm substrate help settlement; freshwater and burial suppress it. Finite lifespan 1000 simulation units supplies skeletal succession. Colony representatives relax toward suitable depth and current as habitat changes; this is a distribution-tracking shortcut, not literal adult coral locomotion. Recruitment is governed by environmental material fields; no minimum separation excludes overlapping colony centers. Local capture of shared and species-specific larvae (radius 4) competes with wider larval release (radius 7), creating a recruitment halo without geometric exclusion. A small background recruitment term permits pioneer settlement and overlap; most recruitment weight comes from available larvae.",
+    "optimize-position": true,
+    "spacing-group": "coral-colonies",
+    "minimum-spacing": 0.0
+  },
+  {
+    "name": "coralpolypbranches",
+    "growth": {
+      "duration": 40,
+      "initial-maturity": 0.1,
+      "response": "(1 / (1 + ((depth - 4) / 3)^2)) * (1 / (1 + ((current.vel - 0.35) / 0.35)^2))"
+    },
+    "habitat-depth": "surface",
+    "fitness": "(((depth > 0.2) * (depth < 25)) * ((1 / (1 + (sand max 0) / 3)) * (1 / (1 + (freshwater max 0) * 2))) * ((0.04 + 0.96 * ((polyp max 0) / (0.2 + (polyp max 0))))) * ((0.3 + 0.7 * ((boulders + pebbles + deadcoral max 0) / (0.3 + (boulders + pebbles + deadcoral max 0)))))) * ((1 / (1 + ((depth - 4) / 3)^2))) * ((1 / (1 + ((current.vel - 0.35) / 0.35)^2))) * (((currenttime - spawntime) < 350))",
+    "fitting": "(1 / (1 + ((depth - 4) / 3)^2)) * (1 / (1 + ((current.vel - 0.35) / 0.35)^2))",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "CORAL",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.006,
+    "deposition-rate": {
+      "polyp": {
+        "radius": 12.0,
+        "rate": 0.09199999794363975,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "deadcoral": {
+        "radius": 2,
+        "rate": 0.05287214800771773,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 5.0,
+        "rate": 0.005,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {
+      "polyp": {
+        "radius": 7.0,
+        "rate": 0.24,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypa": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypb": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypc": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "on-death-deposition": {
+      "deadcoral": {
+        "radius": 3,
+        "rate": 0.025742053692844998,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 3,
+        "rate": 0.008237456997588882,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Coral habitat optimum: depth 4, current speed 0.35; illustrative scene units. Larval recruitment and firm substrate help settlement; freshwater and burial suppress it. Finite lifespan 350 simulation units supplies skeletal succession. Colony representatives relax toward suitable depth and current as habitat changes; this is a distribution-tracking shortcut, not literal adult coral locomotion. Recruitment is governed by environmental material fields; no minimum separation excludes overlapping colony centers. Local capture of shared and species-specific larvae (radius 4) competes with wider larval release (radius 7), creating a recruitment halo without geometric exclusion. A small background recruitment term permits pioneer settlement and overlap; most recruitment weight comes from available larvae.",
+    "optimize-position": true,
+    "spacing-group": "coral-colonies",
+    "minimum-spacing": 0.0
+  },
+  {
+    "name": "coralpolypencrust",
+    "growth": {
+      "duration": 40,
+      "initial-maturity": 0.1,
+      "response": "(1 / (1 + ((depth - 3) / 4)^2)) * (1 / (1 + ((current.vel - 0.9) / 0.9)^2))"
+    },
+    "habitat-depth": "surface",
+    "fitness": "(((depth > 0.2) * (depth < 25)) * ((1 / (1 + (sand max 0) / 3)) * (1 / (1 + (freshwater max 0) * 2))) * ((0.04 + 0.96 * ((polyp max 0) / (0.2 + (polyp max 0))))) * ((0.3 + 0.7 * ((boulders + pebbles + deadcoral max 0) / (0.3 + (boulders + pebbles + deadcoral max 0)))))) * ((1 / (1 + ((depth - 3) / 4)^2))) * ((1 / (1 + ((current.vel - 0.9) / 0.9)^2))) * ((0.4 + 0.6 * ((d(depth.gradient) max 0) / (0.5 + (d(depth.gradient) max 0))))) * (((currenttime - spawntime) < 800))",
+    "fitting": "(1 / (1 + ((depth - 3) / 4)^2)) * (1 / (1 + ((current.vel - 0.9) / 0.9)^2))",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "CORAL",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.006,
+    "deposition-rate": {
+      "polyp": {
+        "radius": 12.0,
+        "rate": 0.09199999794363975,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "deadcoral": {
+        "radius": 2,
+        "rate": 0.05287214800771773,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 5.0,
+        "rate": 0.005,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {
+      "polyp": {
+        "radius": 7.0,
+        "rate": 0.24,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypa": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypb": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypc": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "on-death-deposition": {
+      "deadcoral": {
+        "radius": 3,
+        "rate": 0.025742053692844998,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 3,
+        "rate": 0.008237456997588882,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Coral habitat optimum: depth 3, current speed 0.9; illustrative scene units. Larval recruitment and firm substrate help settlement; freshwater and burial suppress it. Finite lifespan 800 simulation units supplies skeletal succession. Colony representatives relax toward suitable depth and current as habitat changes; this is a distribution-tracking shortcut, not literal adult coral locomotion. Recruitment is governed by environmental material fields; no minimum separation excludes overlapping colony centers. Local capture of shared and species-specific larvae (radius 4) competes with wider larval release (radius 7), creating a recruitment halo without geometric exclusion. A small background recruitment term permits pioneer settlement and overlap; most recruitment weight comes from available larvae.",
+    "optimize-position": true,
+    "spacing-group": "coral-colonies",
+    "minimum-spacing": 0.0
+  },
+  {
+    "name": "coralpolypflat",
+    "growth": {
+      "duration": 40,
+      "initial-maturity": 0.1,
+      "response": "(1 / (1 + ((depth - 8) / 5)^2)) * (1 / (1 + ((current.vel - 0.25) / 0.4)^2))"
+    },
+    "habitat-depth": "surface",
+    "fitness": "(((depth > 0.2) * (depth < 25)) * ((1 / (1 + (sand max 0) / 3)) * (1 / (1 + (freshwater max 0) * 2))) * ((0.04 + 0.96 * ((polyp max 0) / (0.2 + (polyp max 0))))) * ((0.3 + 0.7 * ((boulders + pebbles + deadcoral max 0) / (0.3 + (boulders + pebbles + deadcoral max 0)))))) * ((1 / (1 + ((depth - 8) / 5)^2))) * ((1 / (1 + ((current.vel - 0.25) / 0.4)^2))) * (((currenttime - spawntime) < 600))",
+    "fitting": "(1 / (1 + ((depth - 8) / 5)^2)) * (1 / (1 + ((current.vel - 0.25) / 0.4)^2))",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "CORAL",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.006,
+    "deposition-rate": {
+      "polyp": {
+        "radius": 12.0,
+        "rate": 0.09199999794363975,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "deadcoral": {
+        "radius": 2,
+        "rate": 0.05287214800771773,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 5.0,
+        "rate": 0.005,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {
+      "polyp": {
+        "radius": 7.0,
+        "rate": 0.24,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypa": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypb": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypc": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "on-death-deposition": {
+      "deadcoral": {
+        "radius": 3,
+        "rate": 0.025742053692844998,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 3,
+        "rate": 0.008237456997588882,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Coral habitat optimum: depth 8, current speed 0.25; illustrative scene units. Larval recruitment and firm substrate help settlement; freshwater and burial suppress it. Finite lifespan 600 simulation units supplies skeletal succession. Colony representatives relax toward suitable depth and current as habitat changes; this is a distribution-tracking shortcut, not literal adult coral locomotion. Recruitment is governed by environmental material fields; no minimum separation excludes overlapping colony centers. Local capture of shared and species-specific larvae (radius 4) competes with wider larval release (radius 7), creating a recruitment halo without geometric exclusion. A small background recruitment term permits pioneer settlement and overlap; most recruitment weight comes from available larvae.",
+    "optimize-position": true,
+    "spacing-group": "coral-colonies",
+    "minimum-spacing": 0.0
+  },
+  {
+    "name": "coralpolypflata",
+    "growth": {
+      "duration": 40,
+      "initial-maturity": 0.1,
+      "response": "(1 / (1 + ((depth - 3) / 2)^2)) * (1 / (1 + ((current.vel - 0.25) / 0.35)^2))"
+    },
+    "habitat-depth": "surface",
+    "fitness": "(((depth > 0.2) * (depth < 25)) * ((1 / (1 + (sand max 0) / 3)) * (1 / (1 + (freshwater max 0) * 2))) * ((0.04 + 0.96 * ((polyp max 0) / (0.2 + (polyp max 0))))) * ((0.6 + 0.7 * ((boulders + pebbles + deadcoral max 0) / (0.3 + (boulders + pebbles + deadcoral max 0)))))) * ((1 / (1 + ((depth - 3) / 2)^2))) * ((1 / (1 + ((current.vel - 0.25) / 0.35)^2))) * (((0.6 + ((polypa max 0) / (0.2 + (polypa max 0)))) / (1 + ((polyp - polypa) max 0)))) * (((currenttime - spawntime) < 400))",
+    "fitting": "(1 / (1 + ((depth - 3) / 2)^2)) * (1 / (1 + ((current.vel - 0.25) / 0.35)^2))",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "CORAL",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.006,
+    "deposition-rate": {
+      "polyp": {
+        "radius": 12.0,
+        "rate": 0.09199999794363975,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "deadcoral": {
+        "radius": 2,
+        "rate": 0.05287214800771773,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 5.0,
+        "rate": 0.005,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypa": {
+        "radius": 12.0,
+        "rate": 0.0344999992288649,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {
+      "polyp": {
+        "radius": 7.0,
+        "rate": 0.24,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypa": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypb": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypc": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "on-death-deposition": {
+      "deadcoral": {
+        "radius": 3,
+        "rate": 0.025742053692844998,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 3,
+        "rate": 0.008237456997588882,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Coral habitat optimum: depth 3, current speed 0.25; illustrative scene units. Larval recruitment and firm substrate help settlement; freshwater and burial suppress it. Finite lifespan 400 simulation units supplies skeletal succession. Species markers compete through the shared polyp field. Colony representatives relax toward suitable depth and current as habitat changes; this is a distribution-tracking shortcut, not literal adult coral locomotion. Recruitment is governed by environmental material fields; no minimum separation excludes overlapping colony centers. Local capture of shared and species-specific larvae (radius 4) competes with wider larval release (radius 7), creating a recruitment halo without geometric exclusion. A small background recruitment term permits pioneer settlement and overlap; most recruitment weight comes from available larvae.",
+    "optimize-position": true,
+    "spacing-group": "coral-colonies",
+    "minimum-spacing": 0.0
+  },
+  {
+    "name": "coralpolypflatb",
+    "growth": {
+      "duration": 40,
+      "initial-maturity": 0.1,
+      "response": "(1 / (1 + ((depth - 7) / 3)^2)) * (1 / (1 + ((current.vel - 0.5) / 0.5)^2))"
+    },
+    "habitat-depth": "surface",
+    "fitness": "(((depth > 0.2) * (depth < 25)) * ((1 / (1 + (sand max 0) / 3)) * (1 / (1 + (freshwater max 0) * 2))) * ((0.04 + 0.96 * ((polyp max 0) / (0.2 + (polyp max 0))))) * ((0.6 + 0.7 * ((boulders + pebbles + deadcoral max 0) / (0.3 + (boulders + pebbles + deadcoral max 0)))))) * ((1 / (1 + ((depth - 7) / 3)^2))) * ((1 / (1 + ((current.vel - 0.5) / 0.5)^2))) * (((0.6 + ((polypb max 0) / (0.2 + (polypb max 0)))) / (1 + ((polyp - polypb) max 0)))) * (((currenttime - spawntime) < 550))",
+    "fitting": "(1 / (1 + ((depth - 7) / 3)^2)) * (1 / (1 + ((current.vel - 0.5) / 0.5)^2))",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "CORAL",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.006,
+    "deposition-rate": {
+      "polyp": {
+        "radius": 12.0,
+        "rate": 0.09199999794363975,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "deadcoral": {
+        "radius": 2,
+        "rate": 0.05287214800771773,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 5.0,
+        "rate": 0.005,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypb": {
+        "radius": 12.0,
+        "rate": 0.0344999992288649,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {
+      "polyp": {
+        "radius": 7.0,
+        "rate": 0.24,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypa": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypb": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypc": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "on-death-deposition": {
+      "deadcoral": {
+        "radius": 3,
+        "rate": 0.025742053692844998,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 3,
+        "rate": 0.008237456997588882,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Coral habitat optimum: depth 7, current speed 0.5; illustrative scene units. Larval recruitment and firm substrate help settlement; freshwater and burial suppress it. Finite lifespan 550 simulation units supplies skeletal succession. Species markers compete through the shared polyp field. Colony representatives relax toward suitable depth and current as habitat changes; this is a distribution-tracking shortcut, not literal adult coral locomotion. Recruitment is governed by environmental material fields; no minimum separation excludes overlapping colony centers. Local capture of shared and species-specific larvae (radius 4) competes with wider larval release (radius 7), creating a recruitment halo without geometric exclusion. A small background recruitment term permits pioneer settlement and overlap; most recruitment weight comes from available larvae.",
+    "optimize-position": true,
+    "spacing-group": "coral-colonies",
+    "minimum-spacing": 0.0
+  },
+  {
+    "name": "coralpolypflatc",
+    "growth": {
+      "duration": 40,
+      "initial-maturity": 0.1,
+      "response": "(1 / (1 + ((depth - 13) / 5)^2)) * (1 / (1 + ((current.vel - 0.8) / 0.7)^2))"
+    },
+    "habitat-depth": "surface",
+    "fitness": "(((depth > 0.2) * (depth < 25)) * ((1 / (1 + (sand max 0) / 3)) * (1 / (1 + (freshwater max 0) * 2))) * ((0.04 + 0.96 * ((polyp max 0) / (0.2 + (polyp max 0))))) * ((0.6 + 0.7 * ((boulders + pebbles + deadcoral max 0) / (0.3 + (boulders + pebbles + deadcoral max 0)))))) * ((1 / (1 + ((depth - 13) / 5)^2))) * ((1 / (1 + ((current.vel - 0.8) / 0.7)^2))) * (((0.6 + ((polypc max 0) / (0.2 + (polypc max 0)))) / (1 + ((polyp - polypc) max 0)))) * (((currenttime - spawntime) < 750))",
+    "fitting": "(1 / (1 + ((depth - 13) / 5)^2)) * (1 / (1 + ((current.vel - 0.8) / 0.7)^2))",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "CORAL",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.006,
+    "deposition-rate": {
+      "polyp": {
+        "radius": 12.0,
+        "rate": 0.09199999794363975,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "deadcoral": {
+        "radius": 2,
+        "rate": 0.05287214800771773,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 5.0,
+        "rate": 0.005,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypc": {
+        "radius": 12.0,
+        "rate": 0.0344999992288649,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {
+      "polyp": {
+        "radius": 7.0,
+        "rate": 0.24,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypa": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypb": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypc": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "on-death-deposition": {
+      "deadcoral": {
+        "radius": 3,
+        "rate": 0.025742053692844998,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 3,
+        "rate": 0.008237456997588882,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Coral habitat optimum: depth 13, current speed 0.8; illustrative scene units. Larval recruitment and firm substrate help settlement; freshwater and burial suppress it. Finite lifespan 750 simulation units supplies skeletal succession. Species markers compete through the shared polyp field. Colony representatives relax toward suitable depth and current as habitat changes; this is a distribution-tracking shortcut, not literal adult coral locomotion. Recruitment is governed by environmental material fields; no minimum separation excludes overlapping colony centers. Local capture of shared and species-specific larvae (radius 4) competes with wider larval release (radius 7), creating a recruitment halo without geometric exclusion. A small background recruitment term permits pioneer settlement and overlap; most recruitment weight comes from available larvae.",
+    "optimize-position": true,
+    "spacing-group": "coral-colonies",
+    "minimum-spacing": 0.0
+  },
+  {
+    "name": "coralpolypfoliose",
+    "growth": {
+      "duration": 40,
+      "initial-maturity": 0.1,
+      "response": "(1 / (1 + ((depth - 12) / 6)^2)) * (1 / (1 + ((current.vel - 0.2) / 0.3)^2))"
+    },
+    "habitat-depth": "surface",
+    "fitness": "(((depth > 0.2) * (depth < 25)) * ((1 / (1 + (sand max 0) / 3)) * (1 / (1 + (freshwater max 0) * 2))) * ((0.04 + 0.96 * ((polyp max 0) / (0.2 + (polyp max 0))))) * ((0.3 + 0.7 * ((boulders + pebbles + deadcoral max 0) / (0.3 + (boulders + pebbles + deadcoral max 0)))))) * ((1 / (1 + ((depth - 12) / 6)^2))) * ((1 / (1 + ((current.vel - 0.2) / 0.3)^2))) * (((currenttime - spawntime) < 600))",
+    "fitting": "(1 / (1 + ((depth - 12) / 6)^2)) * (1 / (1 + ((current.vel - 0.2) / 0.3)^2))",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "CORAL",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.006,
+    "deposition-rate": {
+      "polyp": {
+        "radius": 12.0,
+        "rate": 0.09199999794363975,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "deadcoral": {
+        "radius": 2,
+        "rate": 0.05287214800771773,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 5.0,
+        "rate": 0.005,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {
+      "polyp": {
+        "radius": 7.0,
+        "rate": 0.24,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypa": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypb": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypc": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "on-death-deposition": {
+      "deadcoral": {
+        "radius": 3,
+        "rate": 0.025742053692844998,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 3,
+        "rate": 0.008237456997588882,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Coral habitat optimum: depth 12, current speed 0.2; illustrative scene units. Larval recruitment and firm substrate help settlement; freshwater and burial suppress it. Finite lifespan 600 simulation units supplies skeletal succession. Colony representatives relax toward suitable depth and current as habitat changes; this is a distribution-tracking shortcut, not literal adult coral locomotion. Recruitment is governed by environmental material fields; no minimum separation excludes overlapping colony centers. Local capture of shared and species-specific larvae (radius 4) competes with wider larval release (radius 7), creating a recruitment halo without geometric exclusion. A small background recruitment term permits pioneer settlement and overlap; most recruitment weight comes from available larvae.",
+    "optimize-position": true,
+    "spacing-group": "coral-colonies",
+    "minimum-spacing": 0.0
+  },
+  {
+    "name": "coralpolypstrong",
+    "growth": {
+      "duration": 40,
+      "initial-maturity": 0.1,
+      "response": "(1 / (1 + ((depth - 2) / 3)^2)) * (1 / (1 + ((current.vel - 1) / 0.9)^2))"
+    },
+    "habitat-depth": "surface",
+    "fitness": "(((depth > 0.2) * (depth < 25)) * ((1 / (1 + (sand max 0) / 3)) * (1 / (1 + (freshwater max 0) * 2))) * ((0.04 + 0.96 * ((polyp max 0) / (0.2 + (polyp max 0))))) * ((0.3 + 0.7 * ((boulders + pebbles + deadcoral max 0) / (0.3 + (boulders + pebbles + deadcoral max 0)))))) * ((1 / (1 + ((depth - 2) / 3)^2))) * ((1 / (1 + ((current.vel - 1) / 0.9)^2))) * (((currenttime - spawntime) < 900))",
+    "fitting": "(1 / (1 + ((depth - 2) / 3)^2)) * (1 / (1 + ((current.vel - 1) / 0.9)^2))",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "CORAL",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.006,
+    "deposition-rate": {
+      "polyp": {
+        "radius": 12.0,
+        "rate": 0.09199999794363975,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "deadcoral": {
+        "radius": 2,
+        "rate": 0.05287214800771773,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 5.0,
+        "rate": 0.005,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {
+      "polyp": {
+        "radius": 7.0,
+        "rate": 0.24,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypa": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypb": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypc": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "on-death-deposition": {
+      "deadcoral": {
+        "radius": 3,
+        "rate": 0.025742053692844998,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 3,
+        "rate": 0.008237456997588882,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "height": 10.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Coral habitat optimum: depth 2, current speed 1; illustrative scene units. Larval recruitment and firm substrate help settlement; freshwater and burial suppress it. Finite lifespan 900 simulation units supplies skeletal succession. Colony representatives relax toward suitable depth and current as habitat changes; this is a distribution-tracking shortcut, not literal adult coral locomotion. Recruitment is governed by environmental material fields; no minimum separation excludes overlapping colony centers. Local capture of shared and species-specific larvae (radius 4) competes with wider larval release (radius 7), creating a recruitment halo without geometric exclusion. A small background recruitment term permits pioneer settlement and overlap; most recruitment weight comes from available larvae.",
+    "optimize-position": true,
+    "spacing-group": "coral-colonies",
+    "minimum-spacing": 0.0
+  },
+  {
+    "name": "coralpolyptable",
+    "growth": {
+      "duration": 40,
+      "initial-maturity": 0.1,
+      "response": "(1 / (1 + ((depth - 5) / 4)^2)) * (1 / (1 + ((current.vel - 0.45) / 0.45)^2))"
+    },
+    "habitat-depth": "surface",
+    "fitness": "(((depth > 0.2) * (depth < 25)) * ((1 / (1 + (sand max 0) / 3)) * (1 / (1 + (freshwater max 0) * 2))) * ((0.04 + 0.96 * ((polyp max 0) / (0.2 + (polyp max 0))))) * ((0.3 + 0.7 * ((boulders + pebbles + deadcoral max 0) / (0.3 + (boulders + pebbles + deadcoral max 0)))))) * ((1 / (1 + ((depth - 5) / 4)^2))) * ((1 / (1 + ((current.vel - 0.45) / 0.45)^2))) * (((currenttime - spawntime) < 450))",
+    "fitting": "(1 / (1 + ((depth - 5) / 4)^2)) * (1 / (1 + ((current.vel - 0.45) / 0.45)^2))",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "CORAL",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.006,
+    "deposition-rate": {
+      "polyp": {
+        "radius": 12.0,
+        "rate": 0.09199999794363975,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "deadcoral": {
+        "radius": 2,
+        "rate": 0.05287214800771773,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 5.0,
+        "rate": 0.005,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {
+      "polyp": {
+        "radius": 7.0,
+        "rate": 0.24,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypa": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypb": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "polypc": {
+        "radius": 7.0,
+        "rate": 0.06,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "on-death-deposition": {
+      "deadcoral": {
+        "radius": 3,
+        "rate": 0.025742053692844998,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 3,
+        "rate": 0.008237456997588882,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Coral habitat optimum: depth 5, current speed 0.45; illustrative scene units. Larval recruitment and firm substrate help settlement; freshwater and burial suppress it. Finite lifespan 450 simulation units supplies skeletal succession. Colony representatives relax toward suitable depth and current as habitat changes; this is a distribution-tracking shortcut, not literal adult coral locomotion. Recruitment is governed by environmental material fields; no minimum separation excludes overlapping colony centers. Local capture of shared and species-specific larvae (radius 4) competes with wider larval release (radius 7), creating a recruitment halo without geometric exclusion. A small background recruitment term permits pioneer settlement and overlap; most recruitment weight comes from available larvae.",
+    "optimize-position": true,
+    "spacing-group": "coral-colonies",
+    "minimum-spacing": 0.0
+  },
+  {
+    "name": "fault",
+    "fitness": "((depth > 2)) * (((fracture max 0) / (0.1 + (fracture max 0))))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.2,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 40,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "WATER",
+    "geometry": "Parametric_Tunnel",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {},
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 3.0,
+    "flow-effect": {
+      "curve-effect": [],
+      "ending-effect": [],
+      "starting-effect": []
+    },
+    "length": 40,
+    "width": 5.0,
+    "type": "Curve",
+    "_ecology": "Submerged structural weakness; tectonic fractures seed channels.",
+    "optimize-position": false
+  },
+  {
+    "name": "greatreef",
+    "growth": {
+      "duration": 200,
+      "initial-maturity": 0.1,
+      "response": "(((depth > 0.2)) * ((depth < 12)) * ((1 / (1 + ((depth - 1.5) / 1.5)^2))) * (((deadcoral max 0) / (0.15 + (deadcoral max 0)))) * ((1 / (1 + ((current.vel - 0.5) / 0.8)^2))) * ((1 / (1 + (freshwater max 0) * 2)))) - 2 * greatreef.presence"
+    },
+    "habitat-depth": "substrate",
+    "fitness": "(((depth > 0.2)) * ((depth < 12)) * ((1 / (1 + ((depth - 1.5) / 1.5)^2))) * (((deadcoral max 0) / (0.15 + (deadcoral max 0)))) * ((1 / (1 + ((current.vel - 0.5) / 0.8)^2))) * ((1 / (1 + (freshwater max 0) * 2)))) / (1 + 64 * greatreef.presence)^2",
+    "fitting": "(((depth > 0.2)) * ((depth < 12)) * ((1 / (1 + ((depth - 1.5) / 1.5)^2))) * (((deadcoral max 0) / (0.15 + (deadcoral max 0)))) * ((1 / (1 + ((current.vel - 0.5) / 0.8)^2))) * ((1 / (1 + (freshwater max 0) * 2)))) - 2 * greatreef.presence",
+    "snake": {
+      "connectivity-cost": 0.05,
+      "curvature-cost": 0.1,
+      "length-cost": 2.0,
+      "area-cost": 0.0,
+      "image-cost": 1.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 30.0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0,
+      "sample-spacing": 1.0,
+      "learning-rate": 0.5,
+      "smoothing-radius": 1.0
+    },
+    "material": "SAND",
+    "geometry": "Parametric_Tunnel",
+    "height-from": "Water",
+    "min-score": 0.015,
+    "deposition-rate": {
+      "sand": {
+        "radius": 5,
+        "rate": 0.015,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 6.0,
+    "flow-effect": {
+      "curve-effect": [],
+      "ending-effect": [],
+      "starting-effect": []
+    },
+    "length": 30.0,
+    "width": 6.0,
+    "type": "Curve",
+    "_ecology": "Accumulated coral skeleton supports a persistent reef ridge; living colonies supply skeletal material, while the ridge sheds carbonate sand. A supported material ridge seeds a polyline, then an energy-decreasing snake fits a smoothed view of the same habitat field. Raw support is checked along the whole centerline. Geometry follows the substrate with independent lateral width and relief height; both the implicit ridge and its terrain contribution stay at least one terrain unit below water. Automatic greatreef.presence discourages recruitment near other greatreefs and repels fitted centerlines; each instance excludes its own frozen footprint.",
+    "optimize-position": true,
+    "follows": "skeleton",
+    "minimum-length": 8,
+    "minimum-support": 0.7
+  },
+  {
+    "name": "island",
+    "fitness": "((depth < 2)) * ((1 / (1 + ((depth + 3) / 8)^2))) * ((0.65 + 0.35 * ((random(pos * 3) + 1) / 2)))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 1,
+      "image-cost": 1,
+      "image-inside-cost": 1,
+      "image-borders-cost": 0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 700.0,
+      "position-cost": 0.0,
+      "closed": true,
+      "slope-cost": 0.0
+    },
+    "material": "SAND",
+    "geometry": "DistanceMap",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {
+      "sand": {
+        "radius": 8,
+        "rate": 0.015,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 20.0,
+    "flow-effect": {
+      "curve-effect": [],
+      "flow-attenuation": 0
+    },
+    "length": 35,
+    "width": 20.0,
+    "type": "Area",
+    "_ecology": "Persistent island scaffold on emerged land or shallow banks; fixed spatial variation, not a drifting time-dependent hotspot.",
+    "optimize-position": false
+  },
+  {
+    "name": "lagoon",
+    "fitness": "((depth > 0.3)) * ((depth < 10)) * ((1 / (1 + ((depth - 3) / 3)^2))) * ((1 / (1 + ((d(depth.gradient) - 0) / 1.5)^2))) * ((1 / (1 + ((current.vel - 0) / 0.35)^2))) * ((0.2 + 0.8 * ((sand + deadcoral max 0) / (0.3 + (sand + deadcoral max 0)))))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 1,
+      "image-cost": 1,
+      "image-inside-cost": 1,
+      "image-borders-cost": 0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 700,
+      "position-cost": 0.0,
+      "closed": true,
+      "slope-cost": 0.0
+    },
+    "material": "SAND",
+    "geometry": "Polygon",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {},
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 2.0,
+    "flow-effect": {
+      "curve-effect": [],
+      "flow-attenuation": 0
+    },
+    "length": 35,
+    "width": 20,
+    "type": "Area",
+    "_ecology": "Sheltered shallow depression with fine sediment or reef-derived carbonate; availability fields are habitat proxies, not proof of enclosure. Existing sand is a habitat requirement or aid; this object does not create sand to justify its own survival.",
+    "optimize-position": false
+  },
+  {
+    "name": "lake shore",
+    "fitness": "((depth > -2)) * ((depth < 0.5)) * ((1 / (1 + ((depth + 0.3) / 1)^2))) * (((freshwater max 0) / (0.3 + (freshwater max 0)))) * ((1 / (1 + ((current.vel - 0) / 0.25)^2)))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.2,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 40,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "WATER",
+    "geometry": "Parametric_Tunnel",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {},
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 1.0,
+    "flow-effect": {
+      "curve-effect": [],
+      "ending-effect": [],
+      "starting-effect": []
+    },
+    "length": 40,
+    "width": 1.0,
+    "type": "Curve",
+    "_ecology": "Quiet freshwater margin near the reference water level; a shoreline proxy because there is no separate lake water-level field.",
+    "optimize-position": false
+  },
+  {
+    "name": "motu",
+    "fitness": "((depth > -1)) * ((depth < 1.5)) * ((1 / (1 + ((depth - 0.1) / 0.8)^2))) * (((sand max 0) / (0.5 + (sand max 0)))) * ((1 / (1 + ((current.vel - 0.2) / 0.4)^2))) * ((0.2 + 0.8 * ((deadcoral max 0) / (0.3 + (deadcoral max 0)))))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 1,
+      "image-cost": 1,
+      "image-inside-cost": 1,
+      "image-borders-cost": 0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 400.0,
+      "position-cost": 0.0,
+      "closed": true,
+      "slope-cost": 0.0
+    },
+    "material": "SAND",
+    "geometry": "DistanceMap",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {},
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 10.0,
+    "flow-effect": {
+      "curve-effect": [],
+      "flow-attenuation": 0
+    },
+    "length": 20.0,
+    "width": 20.0,
+    "type": "Area",
+    "_ecology": "Small carbonate sand island on a shallow depositional bank; optional skeletal enrichment, no dependency on an existing lagoon object. Existing sand is a habitat requirement or aid; this object does not create sand to justify its own survival.",
+    "optimize-position": false
+  },
+  {
+    "name": "palm",
+    "fitness": "((depth < -0.1)) * ((depth > -6)) * ((1 / (1 + ((depth + 1.5) / 2.5)^2))) * ((0.4 + 0.6 * ((sand max 0) / (0.3 + (sand max 0))))) * ((1 / (1 + (shade max 0) / 2))) * (((currenttime - spawntime) < 1200))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "SAND",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {
+      "shade": {
+        "radius": 4,
+        "rate": 0.015,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Sun-loving coastal vegetation above the water line; modest salt-spray tolerance represented by low elevation preference, never underwater.",
+    "optimize-position": false
+  },
+  {
+    "name": "passe",
+    "fitness": "((depth > 0.5)) * ((depth < 12)) * (((current.vel max 0) / (0.5 + (current.vel max 0)))) * ((0.2 + 0.8 * ((fracture max 0) / (0.1 + (fracture max 0))))) * (((deadcoral max 0) / (0.1 + (deadcoral max 0))))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.2,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 30.0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "WATER",
+    "geometry": "Parametric_Tunnel",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {
+      "pebbles": {
+        "radius": 3,
+        "rate": 0.02,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {
+      "sand": {
+        "radius": 3,
+        "rate": 0.015,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "on-death-deposition": {},
+    "height": 2.0,
+    "flow-effect": {
+      "curve-effect": [],
+      "ending-effect": [],
+      "starting-effect": []
+    },
+    "length": 30.0,
+    "width": 1.0,
+    "type": "Curve",
+    "_ecology": "Flow-maintained breach through carbonate terrain; strong currents mobilize sand and skeleton fragments.",
+    "optimize-position": false
+  },
+  {
+    "name": "reef",
+    "growth": {
+      "duration": 120,
+      "initial-maturity": 0.1,
+      "response": "((depth > 0.2)) * ((depth < 12)) * ((1 / (1 + ((depth - 3) / 2.5)^2))) * (((deadcoral max 0) / (0.15 + (deadcoral max 0)))) * ((1 / (1 + ((current.vel - 0.5) / 0.8)^2))) * ((1 / (1 + (freshwater max 0) * 2)))"
+    },
+    "habitat-depth": "substrate",
+    "fitness": "((depth > 0.2)) * ((depth < 12)) * ((1 / (1 + ((depth - 3) / 2.5)^2))) * (((deadcoral max 0) / (0.15 + (deadcoral max 0)))) * ((1 / (1 + ((current.vel - 0.5) / 0.8)^2))) * ((1 / (1 + (freshwater max 0) * 2)))",
+    "fitting": "((depth > 0.2)) * ((depth < 12)) * ((1 / (1 + ((depth - 3) / 2.5)^2))) * (((deadcoral max 0) / (0.15 + (deadcoral max 0)))) * ((1 / (1 + ((current.vel - 0.5) / 0.8)^2))) * ((1 / (1 + (freshwater max 0) * 2)))",
+    "snake": {
+      "connectivity-cost": 0.05,
+      "curvature-cost": 0.1,
+      "length-cost": 2.0,
+      "area-cost": 0.0,
+      "image-cost": 1.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 30.0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0,
+      "sample-spacing": 1.0,
+      "learning-rate": 0.5,
+      "smoothing-radius": 1.0
+    },
+    "material": "SAND",
+    "geometry": "Parametric_Tunnel",
+    "height-from": "Water",
+    "min-score": 0.015,
+    "deposition-rate": {
+      "sand": {
+        "radius": 5,
+        "rate": 0.015,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 2.0,
+    "flow-effect": {
+      "curve-effect": [],
+      "ending-effect": [],
+      "starting-effect": []
+    },
+    "length": 30.0,
+    "width": 10.0,
+    "type": "Curve",
+    "_ecology": "Accumulated coral skeleton supports a persistent reef ridge; living colonies supply skeletal material, while the ridge sheds carbonate sand. A supported material ridge seeds a polyline, then an energy-decreasing snake fits a smoothed view of the same habitat field. Raw support is checked along the whole centerline. Geometry follows the substrate with independent lateral width and relief height; both the implicit ridge and its terrain contribution stay at least one terrain unit below water.",
+    "optimize-position": true,
+    "follows": "skeleton",
+    "minimum-length": 8,
+    "minimum-support": 0.7
+  },
+  {
+    "name": "ripple",
+    "fitness": "((depth > 0.2)) * ((depth < 18)) * (((sand max 0) / (0.2 + (sand max 0)))) * ((1 / (1 + ((current.vel - 0.45) / 0.3)^2))) * ((1 / (1 + ((d(depth.gradient) - 0) / 1.5)^2)))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.2,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 10.0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "SAND",
+    "geometry": "Parametric_Tunnel",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {},
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 1.0,
+    "flow-effect": {
+      "curve-effect": [],
+      "ending-effect": [],
+      "starting-effect": []
+    },
+    "length": 10.0,
+    "width": 1.0,
+    "type": "Curve",
+    "_ecology": "Sand bedforms prefer mobile sediment, moderate currents and a gentle bed; strong flow washes them out.",
+    "optimize-position": false
+  },
+  {
+    "name": "river",
+    "fitness": "((depth < -0.2)) * ((depth > -20)) * ((1 / (1 + ((depth + 4) / 6)^2))) * (((d(depth.gradient) max 0) / (0.2 + (d(depth.gradient) max 0)))) * ((0.6 + 0.4 * ((random(pos * 2) + 1) / 2)))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.2,
+      "area-cost": 0.0,
+      "image-cost": 1.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 40.0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "WATER",
+    "geometry": "Parametric_Tunnel",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {
+      "freshwater": {
+        "radius": 5,
+        "rate": 0.08,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 3,
+        "rate": 0.015,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 4.0,
+    "flow-effect": {
+      "curve-effect": [],
+      "ending-effect": [],
+      "starting-effect": []
+    },
+    "length": 40.0,
+    "width": 5.0,
+    "type": "Curve",
+    "_ecology": "Rain-fed upland drainage proxy: terrestrial slopes can start freshwater supply without needing preexisting freshwater.",
+    "optimize-position": false
+  },
+  {
+    "name": "river2",
+    "fitness": "((depth < 0.5)) * ((depth > -8)) * ((1 / (1 + ((depth + 1) / 3)^2))) * (((freshwater max 0) / (0.2 + (freshwater max 0))))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.2,
+      "area-cost": 0.0,
+      "image-cost": 1.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 40.0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "WATER",
+    "geometry": "Parametric_Tunnel",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {
+      "freshwater": {
+        "radius": 5,
+        "rate": 0.08,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      },
+      "sand": {
+        "radius": 3,
+        "rate": 0.015,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 1.0,
+    "flow-effect": {
+      "curve-effect": [],
+      "ending-effect": [],
+      "starting-effect": []
+    },
+    "length": 40.0,
+    "width": 5.0,
+    "type": "Curve",
+    "_ecology": "Lower reach or distributary follows freshwater reaching low land and the coast.",
+    "optimize-position": false
+  },
+  {
+    "name": "smalllagoon",
+    "fitness": "((depth > 0.3)) * ((depth < 10)) * ((1 / (1 + ((depth - 1.5) / 1.5)^2))) * ((1 / (1 + ((d(depth.gradient) - 0) / 1.5)^2))) * ((1 / (1 + ((current.vel - 0) / 0.35)^2))) * ((0.2 + 0.8 * ((sand + deadcoral max 0) / (0.3 + (sand + deadcoral max 0)))))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 1,
+      "image-cost": 1,
+      "image-inside-cost": 1,
+      "image-borders-cost": 0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 700,
+      "position-cost": 0.0,
+      "closed": true,
+      "slope-cost": 0.0
+    },
+    "material": "SAND",
+    "geometry": "Polygon",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {},
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 2.0,
+    "flow-effect": {
+      "curve-effect": [],
+      "flow-attenuation": 0
+    },
+    "length": 35,
+    "width": 20,
+    "type": "Area",
+    "_ecology": "Sheltered shallow depression with fine sediment or reef-derived carbonate; availability fields are habitat proxies, not proof of enclosure. Existing sand is a habitat requirement or aid; this object does not create sand to justify its own survival.",
+    "optimize-position": false
+  },
+  {
+    "name": "smallrock",
+    "fitness": "((depth > -3)) * (((pebbles max 0) / (0.15 + (pebbles max 0)))) * ((1 / (1 + ((current.vel - 0.3) / 0.7)^2)))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "SAND",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {
+      "sand": {
+        "radius": 3,
+        "rate": 0.015,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {},
+    "on-death-deposition": {
+      "sand": {
+        "radius": 3,
+        "rate": 0.010296821630572595,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 10.0,
+    "type": "Point",
+    "_ecology": "Small rubble occupies depositional pockets and abrades into sand.",
+    "optimize-position": false
+  },
+  {
+    "name": "tree",
+    "fitness": "((depth < -1)) * ((depth > -25)) * ((1 / (1 + ((depth + 5) / 7)^2))) * (((freshwater max 0) / (0.15 + (freshwater max 0)))) * ((1 / (1 + (shade max 0) / 3))) * (((currenttime - spawntime) < 1500))",
+    "fitting": "",
+    "snake": {
+      "connectivity-cost": 0.0,
+      "curvature-cost": 0.0,
+      "length-cost": 0.0,
+      "area-cost": 0.0,
+      "image-cost": 0.0,
+      "image-inside-cost": 0.0,
+      "image-borders-cost": 1.0,
+      "catapillars": 0,
+      "target-length": 0,
+      "target-area": 0.0,
+      "position-cost": 0.0,
+      "closed": false,
+      "slope-cost": 0.0
+    },
+    "material": "SAND",
+    "geometry": "None",
+    "height-from": "Surface",
+    "min-score": 0.015,
+    "deposition-rate": {
+      "shade": {
+        "radius": 4,
+        "rate": 0.04,
+        "kernel": "gaussian",
+        "kernel-width": 0.5
+      }
+    },
+    "absorption-rate": {},
+    "on-death-deposition": {},
+    "height": 1.0,
+    "flow-effect": [],
+    "radius": 2,
+    "type": "Point",
+    "_ecology": "Freshwater-dependent inland woodland; avoids flooding, contributes canopy shade, and leaves space as cohorts age. Does not manufacture freshwater.",
+    "optimize-position": false
+  }
+]

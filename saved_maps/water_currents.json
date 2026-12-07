@@ -1,0 +1,125 @@
+{
+	"implicitPatches": {
+		"blendingFactor": 2.0,
+		"composableA": {
+			"blendingFactor": 2.0,
+			"composableA": {
+				"blendingFactor": 2.0,
+				"composableA": {
+					"densityValue": -2.5,
+					"dimensions": {
+						"x": 0.0,
+						"y": 0.0,
+						"z": 0.0
+					},
+					"index": 21,
+					"material": "WATER",
+					"name": "Identity",
+					"position": {
+						"x": 0.0,
+						"y": 0.0,
+						"z": 0.0
+					},
+					"shape": "None",
+					"sigmaValue": 11.0,
+					"supportDimensions": {
+						"x": 0.0,
+						"y": 0.0,
+						"z": 0.0
+					},
+					"type": "primitive"
+				},
+				"composableB": {
+					"densityValue": 0.3499999940395355,
+					"dimensions": {
+						"x": 20.0,
+						"y": 100.0,
+						"z": 5.0
+					},
+					"index": 22,
+					"material": "CURRENT_BOTTOM",
+					"name": "Block",
+					"position": {
+						"x": 0.0,
+						"y": 0.0,
+						"z": 0.0
+					},
+					"shape": "Block",
+					"sigmaValue": 11.0,
+					"supportDimensions": {
+						"x": 20.0,
+						"y": 100.0,
+						"z": 10.0
+					},
+					"type": "primitive"
+				},
+				"index": 23,
+				"name": "Blend",
+				"operator": "Blend",
+				"positionalB": "ABOVE",
+				"type": "compose",
+				"useIntersection": false
+			},
+			"composableB": {
+				"densityValue": 0.75,
+				"dimensions": {
+					"x": 20.0,
+					"y": 100.0,
+					"z": 10.0
+				},
+				"index": 24,
+				"material": "CURRENT_MIDDLE",
+				"name": "Block",
+				"position": {
+					"x": 0.0,
+					"y": 0.0,
+					"z": 0.0
+				},
+				"shape": "Block",
+				"sigmaValue": 11.0,
+				"supportDimensions": {
+					"x": 20.0,
+					"y": 100.0,
+					"z": 20.0
+				},
+				"type": "primitive"
+			},
+			"index": 25,
+			"name": "Blend",
+			"operator": "Blend",
+			"positionalB": "ABOVE",
+			"type": "compose",
+			"useIntersection": false
+		},
+		"composableB": {
+			"densityValue": 2.5,
+			"dimensions": {
+				"x": 20.0,
+				"y": 100.0,
+				"z": 10.0
+			},
+			"index": 26,
+			"material": "CURRENT_TOP",
+			"name": "Block",
+			"position": {
+				"x": 0.0,
+				"y": 0.0,
+				"z": 0.0
+			},
+			"shape": "Block",
+			"sigmaValue": 11.0,
+			"supportDimensions": {
+				"x": 20.0,
+				"y": 100.0,
+				"z": 20.0
+			},
+			"type": "primitive"
+		},
+		"index": 27,
+		"name": "Blend",
+		"operator": "Blend",
+		"positionalB": "ABOVE",
+		"type": "compose",
+		"useIntersection": false
+	}
+}

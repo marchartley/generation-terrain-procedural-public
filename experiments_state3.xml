@@ -1,0 +1,23 @@
+<!DOCTYPE QGLVIEWER>
+<QGLViewer version="2.6.3">
+  <State stereo="false">
+    <foregroundColor red="180" blue="180" green="180"/>
+    <backgroundColor red="127" blue="127" green="127"/>
+  </State>
+  <Display FPSIsDisplayed="false" axisIsDrawn="true" gridIsDrawn="false" cameraIsEdited="false"/>
+  <Geometry width="1848" height="1016" fullScreen="false" posY="27" posX="72"/>
+  <Camera>
+    <Parameters zClippingCoefficient="1.73205" zNearCoefficient="0.005" orthoCoef="0" sceneRadius="500" Type="PERSPECTIVE" fieldOfView="0.785398">
+      <SceneCenter x="50" z="15" y="50"/>
+    </Parameters>
+    <Stereo IODist="0.062" focusDistance="1207.11" physScreenWidth="0.5"/>
+    <ManipulatedCameraFrame>
+      <position x="125.462" z="80.8956" y="175.99"/>
+      <orientation q1="0.525319" q0="0.10094" q3="0.190097" q2="0.823234"/>
+      <ManipulatedParameters spinSens="0.3" zoomSens="1" wheelSens="1" transSens="1" rotSens="1"/>
+      <ManipulatedCameraParameters zoomsOnPivotPoint="false" flySpeed="5" rotatesAroundUpVector="false">
+        <sceneUpVector x="0" z="0" y="1"/>
+      </ManipulatedCameraParameters>
+    </ManipulatedCameraFrame>
+  </Camera>
+</QGLViewer>

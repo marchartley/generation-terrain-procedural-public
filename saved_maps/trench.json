@@ -1,0 +1,120 @@
+{
+	"implicitPatches": {
+		"composables": [
+			{
+				"blendingFactor": 10.0,
+				"composableA": {
+					"densityValue": 1.5,
+					"dimensions": {
+						"x": 100.0,
+						"y": 100.0,
+						"z": 30.0
+					},
+					"filename": "",
+					"index": 5,
+					"material": "ROCK",
+					"mirrored": false,
+					"name": "Heightmap",
+					"optionalCurve": {
+						"closed": false,
+						"points": []
+					},
+					"position": {
+						"x": 0.0,
+						"y": 0.0,
+						"z": 0.0
+					},
+					"shape": "Implicit_Heightmap",
+					"sigmaValue": -1.0,
+					"supportDimensions": {
+						"x": 0.0,
+						"y": 0.0,
+						"z": 0.0
+					},
+					"type": "primitive"
+				},
+				"composableB": {
+					"composableA": {
+						"composableA": {
+							"densityValue": 1.5,
+							"dimensions": {
+								"x": 20.0,
+								"y": 20.0,
+								"z": 20.0
+							},
+							"filename": "",
+							"index": 4,
+							"material": "ROCK",
+							"mirrored": false,
+							"name": "Block",
+							"optionalCurve": {
+								"closed": false,
+								"points": []
+							},
+							"position": {
+								"x": 59.229400634765625,
+								"y": 49.287452697753906,
+								"z": 0.0
+							},
+							"shape": "Block",
+							"sigmaValue": 5.0,
+							"supportDimensions": {
+								"x": 0.0,
+								"y": 0.0,
+								"z": 0.0
+							},
+							"type": "primitive"
+						},
+						"index": 3,
+						"mirrored": false,
+						"name": "Translation",
+						"optionalCurve": {
+							"closed": false,
+							"points": []
+						},
+						"spreadFactor": 0.0,
+						"translation": {
+							"x": 0.0,
+							"y": 0.0,
+							"z": 11.643914222717285
+						},
+						"type": "unary"
+					},
+					"index": 2,
+					"mirrored": false,
+					"name": "Rotation",
+					"optionalCurve": {
+						"closed": false,
+						"points": []
+					},
+					"rotation": {
+						"x": 0.0,
+						"y": -0.6796702146530151,
+						"z": 0.0
+					},
+					"spreadFactor": 0.0,
+					"type": "unary"
+				},
+				"index": 1,
+				"mirrored": false,
+				"name": "Blend",
+				"operator": "Blend",
+				"optionalCurve": {
+					"closed": false,
+					"points": []
+				},
+				"positionalB": "FIXED_POS",
+				"type": "compose",
+				"useIntersection": false
+			}
+		],
+		"index": 0,
+		"mirrored": false,
+		"name": "",
+		"optionalCurve": {
+			"closed": false,
+			"points": []
+		},
+		"type": "nary"
+	}
+}
